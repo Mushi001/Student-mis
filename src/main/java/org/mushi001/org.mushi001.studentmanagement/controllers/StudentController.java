@@ -34,18 +34,14 @@ public class StudentController {
    //@PreAuthorize("hasRole('ADMIN')")
    @PostMapping("/create")
     public ResponseEntity<?> addStudent(@Valid @RequestBody StudentDTO studentDTO){
-       try {
-           Student student = new Student();
-           student.setEmail(studentDTO.getEmail());
-           student.setPassword(studentDTO.getPassword());
-           student.setName(studentDTO.getName());
-           student.setRole(RoleType.STUDENT);
-           studentServ.addStudent(student);
-           return ResponseEntity.status(HttpStatus.CREATED).body(student);
-       } catch (RuntimeException e) {
-           return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-       }
-    }
+       Student student = new Student();
+        student.setEmail(studentDTO.getEmail());
+        student.setPassword(studentDTO.getPassword());
+        student.setName(studentDTO.getName());
+        student.setRole(RoleType.STUDENT);
+        studentServ.addStudent(student);
+        return ResponseEntity.status(HttpStatus.CREATED).body(student);
+   }
 
    @Operation(summary = "Get all students ")
    @ApiResponses({
